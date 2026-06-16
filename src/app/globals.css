@@ -301,39 +301,122 @@ body::after {
   50% { transform: translateY(-8px); }
 }
 
-/* ── Hero responsive stacking ─────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 1024px)
+═══════════════════════════════════════════════════════════════════════ */
+
+/* Navbar: tighten outer padding on tablet */
 @media (max-width: 1024px) {
-  section#hero {
-    grid-template-columns: 1fr !important;
-  }
-  section#hero > div:last-child {
-    display: none !important;
+  header > div {
+    padding: 0 16px !important;
   }
 }
 
-@media (max-width: 768px) {
-  section#hero h1 {
-    font-size: 48px !important;
+/* Hero: single column, hide visual card */
+@media (max-width: 1024px) {
+  section#hero {
+    grid-template-columns: 1fr !important;
+    padding-top: 24px !important;
+    padding-bottom: 40px !important;
+    min-height: unset !important;
+  }
+  section#hero > div:last-child {
+    display: none !important;
   }
   section#hero > div:first-child {
     padding-right: 0 !important;
   }
 }
 
-/* ── How It Works responsive ──────────────────────────────────────────── */
+/* How It Works: 2-column on tablet */
 @media (max-width: 900px) {
   #how-it-works > div {
     flex-wrap: wrap !important;
+    gap: 16px !important;
   }
   #how-it-works > div > div {
-    flex: 0 0 calc(50% - 16px) !important;
-    min-width: calc(50% - 16px) !important;
+    flex: 0 0 calc(50% - 8px) !important;
+    min-width: calc(50% - 8px) !important;
   }
+  /* hide arrow connectors between cards on tablet */
   #how-it-works > div > div > [style*="width: 32px"] {
     display: none !important;
   }
 }
 
+/* Demo: single column on tablet */
+@media (max-width: 1024px) {
+  section#demo {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+}
+
+/* Pricing: 1-column on tablet */
+@media (max-width: 900px) {
+  #pricing [style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: 1fr !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* Footer: responsive grid */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 768px)
+═══════════════════════════════════════════════════════════════════════ */
+
+/* Global: tighter main padding on mobile */
+@media (max-width: 768px) {
+  .landing-main {
+    padding: 0 16px 60px !important;
+  }
+  footer[id="footer"] {
+    padding: 0 12px 32px !important;
+  }
+}
+
+/* Hero: smaller headline on mobile */
+@media (max-width: 768px) {
+  section#hero h1 {
+    font-size: 44px !important;
+    max-width: 100% !important;
+  }
+  section#hero p {
+    font-size: 15px !important;
+    max-width: 100% !important;
+  }
+  /* CTA buttons: stack vertically and go full-width */
+  .hero-cta-row {
+    flex-direction: column !important;
+  }
+  .hero-cta-row a {
+    width: 100% !important;
+    height: 52px !important;
+  }
+}
+
+/* Trust bar: wrap and go auto-height */
+@media (max-width: 640px) {
+  #features div[style*="height: 120px"] {
+    height: auto !important;
+    padding: 20px 16px !important;
+    flex-wrap: wrap !important;
+    gap: 14px !important;
+    justify-content: flex-start !important;
+  }
+  #features div[style*="height: 120px"] > div {
+    flex: 0 0 calc(50% - 7px) !important;
+  }
+}
+
+/* How It Works: 1-column on mobile */
 @media (max-width: 600px) {
   #how-it-works > div > div {
     flex: 0 0 100% !important;
@@ -341,37 +424,93 @@ body::after {
   }
 }
 
-/* ── Demo responsive ──────────────────────────────────────────────────── */
+/* Demo section: stack and shrink video placeholder */
 @media (max-width: 768px) {
   section#demo {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-/* ── Final CTA responsive ─────────────────────────────────────────────── */
-@media (max-width: 640px) {
-  section:has(.final-cta-inner) .final-cta-inner {
-    flex-direction: column !important;
-    height: auto !important;
-    padding: 32px !important;
+    padding: 24px !important;
     gap: 20px !important;
-    align-items: flex-start !important;
+  }
+  section#demo > div:last-child {
+    min-height: 220px !important;
+  }
+  section#demo h2 {
+    font-size: 26px !important;
   }
 }
 
-/* ── Pricing responsive ───────────────────────────────────────────────── */
+/* Pricing: 1-column full-width on mobile */
 @media (max-width: 768px) {
   #pricing [style*="grid-template-columns: repeat(3"] {
     grid-template-columns: 1fr !important;
+    max-width: 100% !important;
   }
 }
 
-/* ── Trust bar responsive ─────────────────────────────────────────────── */
+/* Final CTA: stack on mobile */
 @media (max-width: 640px) {
-  #features [style*="height: 120px"] {
+  .final-cta-inner {
     height: auto !important;
-    padding: 24px 20px !important;
-    flex-wrap: wrap !important;
-    gap: 16px !important;
+    flex-direction: column !important;
+    padding: 28px 24px !important;
+    gap: 20px !important;
+    align-items: flex-start !important;
+  }
+  .final-cta-inner > a {
+    align-self: stretch !important;
+    justify-content: center !important;
   }
 }
+
+/* Book a Demo section: stack on tablet/mobile */
+@media (max-width: 900px) {
+  .book-demo-section {
+    flex-direction: column !important;
+    padding: 40px 32px !important;
+    gap: 32px !important;
+  }
+  .book-demo-section > div:last-child {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .book-demo-section {
+    padding: 32px 20px !important;
+    gap: 24px !important;
+  }
+  .book-demo-section h2 {
+    font-size: 28px !important;
+  }
+}
+
+/* Footer: single column on mobile */
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+  footer[id="footer"] > div {
+    padding: 28px 20px 24px !important;
+  }
+}
+
+/* Navbar: tighten inner padding on mobile */
+@media (max-width: 640px) {
+  nav[style] {
+    padding: 0 14px !important;
+  }
+  /* Hide "Book a Demo" CTA text and keep just the icon button */
+  header nav > div > a[id="nav-book-demo"] {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE — MOBILE TOGGLE (Navbar)
+═══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hidden-mobile { display: none !important; }
+  .show-mobile { display: flex !important; }
+}
+

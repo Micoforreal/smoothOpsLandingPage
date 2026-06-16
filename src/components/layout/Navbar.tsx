@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
+const CALENDLY_URL = "https://calendly.com/mjjames006/new-meeting-1";
+
 const navLinks = [
   { label: "Features", href: "/#features" },
   { label: "How It Works", href: "/#how-it-works" },
@@ -183,8 +185,10 @@ export default function Navbar() {
             </Link>
 
             {/* Book a Demo CTA */}
-            <Link
-              href="#pricing"
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               id="nav-book-demo"
               style={{
                 display: "inline-flex",
@@ -204,7 +208,7 @@ export default function Navbar() {
               }}
             >
               Book a Demo
-            </Link>
+            </a>
 
             {/* Mobile toggle */}
             <button
@@ -261,8 +265,10 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <Link
-              href="#pricing"
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
               style={{
                 display: "block",
@@ -279,7 +285,7 @@ export default function Navbar() {
               }}
             >
               Book a Demo
-            </Link>
+            </a>
           </div>
         )}
       </div>

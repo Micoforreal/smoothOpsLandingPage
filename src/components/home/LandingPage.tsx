@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRef, useState } from "react";
 import {
   ArrowRight,
   Calendar,
   CalendarCheck,
   MessageCircle,
+  Pause,
   Phone,
   PhoneIncoming,
   Play,
@@ -13,6 +15,8 @@ import {
   TrendingUp,
   User,
 } from "lucide-react";
+
+const CALENDLY_URL = "https://calendly.com/mjjames006/new-meeting-1";
 
 /* ─── Data ──────────────────────────────────────────────────────────────── */
 
@@ -103,11 +107,192 @@ function LogoMark({ size = 220 }: { size?: number }) {
   );
 }
 
+/* ─── Demo Section ───────────────────────────────────────────────────────── */
+
+function DemoSection() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(true);
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play();
+      setPlaying(true);
+      setShowOverlay(false);
+    } else {
+      v.pause();
+      setPlaying(false);
+      setShowOverlay(true);
+    }
+  };
+
+  return (
+    <section
+      id="demo"
+      style={{
+        marginBottom: "64px",
+        display: "grid",
+        gridTemplateColumns: "35% 65%",
+        gap: "40px",
+        minHeight: "400px",
+        alignItems: "center",
+        borderRadius: "24px",
+        border: "1px solid rgba(255,255,255,0.08)",
+        background: "rgba(255,255,255,0.03)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        padding: "40px",
+      }}
+    >
+      {/* Left copy */}
+      <div>
+        <p
+          style={{
+            fontSize: "11px",
+            textTransform: "uppercase",
+            letterSpacing: "0.28em",
+            color: "rgba(255,255,255,0.30)",
+            marginBottom: "16px",
+          }}
+        >
+          See It In Action
+        </p>
+        <h2
+          style={{
+            fontSize: "36px",
+            fontWeight: 700,
+            color: "#fff",
+            lineHeight: 1.15,
+            marginBottom: "16px",
+          }}
+        >
+          Watch the{" "}
+          <span
+            style={{
+              background: "linear-gradient(135deg, #ff0066, #ff6b00)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
+          >
+            demo.
+          </span>
+        </h2>
+        <p
+          style={{
+            fontSize: "14px",
+            lineHeight: 1.75,
+            color: "rgba(255,255,255,0.45)",
+            marginBottom: "28px",
+          }}
+        >
+          See how our AI receptionist answers every call, qualifies leads, and
+          books appointments — completely hands-free, 24/7.
+        </p>
+        <button
+          onClick={togglePlay}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            padding: "10px 18px",
+            borderRadius: "12px",
+            border: "1px solid rgba(255,255,255,0.10)",
+            background: "rgba(255,255,255,0.05)",
+            fontSize: "13px",
+            fontWeight: 600,
+            color: "#fff",
+            cursor: "pointer",
+            transition: "background 200ms",
+          }}
+        >
+          {playing ? <Pause size={13} fill="white" /> : <Play size={13} fill="white" />}
+          {playing ? "Pause" : "Play Demo"}
+        </button>
+      </div>
+
+      {/* Right: Actual video player */}
+      <div
+        style={{
+          borderRadius: "18px",
+          border: "1px solid rgba(255,255,255,0.08)",
+          overflow: "hidden",
+          boxShadow: "0 0 60px rgba(124,58,237,0.10), 0 40px 80px rgba(0,0,0,0.5)",
+          position: "relative",
+          background: "#000",
+          cursor: "pointer",
+        }}
+        onClick={togglePlay}
+      >
+        <video
+          ref={videoRef}
+          src="/demo.mp4"
+          preload="metadata"
+          playsInline
+          onEnded={() => { setPlaying(false); setShowOverlay(true); }}
+          style={{
+            width: "100%",
+            display: "block",
+            borderRadius: "18px",
+          }}
+        />
+
+        {/* Big play overlay — hides when playing */}
+        {showOverlay && (
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "rgba(0,0,0,0.35)",
+              borderRadius: "18px",
+              transition: "opacity 200ms",
+            }}
+          >
+            {/* Glow ring */}
+            <div
+              style={{
+                position: "absolute",
+                width: "120px",
+                height: "120px",
+                borderRadius: "9999px",
+                background: "radial-gradient(circle, rgba(233,30,140,0.35), transparent 70%)",
+                filter: "blur(20px)",
+              }}
+            />
+            <div
+              style={{
+                position: "relative",
+                width: "80px",
+                height: "80px",
+                borderRadius: "9999px",
+                border: "1px solid rgba(233,30,140,0.5)",
+                background: "rgba(233,30,140,0.15)",
+                boxShadow: "0 0 40px rgba(233,30,140,0.25)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Play size={28} fill="white" style={{ marginLeft: "4px", color: "#fff" }} />
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 /* ─── Main ───────────────────────────────────────────────────────────────── */
 
 export default function LandingPage() {
   return (
     <main
+      className="landing-main"
       style={{
         position: "relative",
         zIndex: 1,
@@ -222,6 +407,7 @@ export default function LandingPage() {
 
           {/* CTA Buttons */}
           <div
+            className="hero-cta-row"
             style={{
               display: "flex",
               gap: "16px",
@@ -603,123 +789,7 @@ export default function LandingPage() {
       {/* ══════════════════════════════════════════════════════════
           DEMO
       ══════════════════════════════════════════════════════════ */}
-      <section
-        id="demo"
-        style={{
-          marginBottom: "64px",
-          display: "grid",
-          gridTemplateColumns: "35% 65%",
-          gap: "40px",
-          minHeight: "400px",
-          alignItems: "center",
-          borderRadius: "24px",
-          border: "1px solid rgba(255,255,255,0.08)",
-          background: "rgba(255,255,255,0.03)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          padding: "40px",
-        }}
-      >
-        {/* Left copy */}
-        <div>
-          <p
-            style={{
-              fontSize: "11px",
-              textTransform: "uppercase",
-              letterSpacing: "0.28em",
-              color: "rgba(255,255,255,0.30)",
-              marginBottom: "16px",
-            }}
-          >
-            See It In Action
-          </p>
-          <h2
-            style={{
-              fontSize: "36px",
-              fontWeight: 700,
-              color: "#fff",
-              lineHeight: 1.15,
-              marginBottom: "16px",
-            }}
-          >
-            Watch the{" "}
-            <span
-              style={{
-                background: "linear-gradient(135deg, #ff0066, #ff6b00)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              demo.
-            </span>
-          </h2>
-          <p
-            style={{
-              fontSize: "14px",
-              lineHeight: 1.75,
-              color: "rgba(255,255,255,0.45)",
-              marginBottom: "28px",
-            }}
-          >
-            See how the receptionist handles calls, qualifies leads, and books
-            appointments in real time. Replace the placeholder with your own
-            demo video whenever you&apos;re ready.
-          </p>
-          <Link
-            href="#pricing"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              padding: "10px 18px",
-              borderRadius: "12px",
-              border: "1px solid rgba(255,255,255,0.10)",
-              background: "rgba(255,255,255,0.05)",
-              fontSize: "13px",
-              fontWeight: 600,
-              color: "#fff",
-              textDecoration: "none",
-            }}
-          >
-            <Play size={13} fill="white" />
-            Watch Demo
-          </Link>
-        </div>
-
-        {/* Right: Video container — dominates section */}
-        <div
-          style={{
-            minHeight: "320px",
-            borderRadius: "18px",
-            border: "1px solid rgba(255,255,255,0.08)",
-            background:
-              "radial-gradient(circle at 50% 50%, rgba(92,101,255,0.12), transparent 55%), linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))",
-            boxShadow: "0 0 60px rgba(124,58,237,0.10), 0 40px 80px rgba(0,0,0,0.5)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            position: "relative",
-          }}
-        >
-          <div
-            style={{
-              width: "80px",
-              height: "80px",
-              borderRadius: "9999px",
-              border: "1px solid rgba(233,30,140,0.4)",
-              background: "rgba(233,30,140,0.12)",
-              boxShadow: "0 0 40px rgba(233,30,140,0.2)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-            }}
-          >
-            <Play size={28} fill="white" style={{ marginLeft: "4px" }} />
-          </div>
-        </div>
-      </section>
+      <DemoSection />
 
       {/* ══════════════════════════════════════════════════════════
           PRICING
@@ -812,10 +882,205 @@ export default function LandingPage() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════
+          BOOK A DEMO — Calendly CTA
+      ══════════════════════════════════════════════════════════ */}
+      <section
+        id="book-demo"
+        style={{
+          marginBottom: "64px",
+          borderRadius: "28px",
+          border: "1px solid rgba(255,255,255,0.10)",
+          background:
+            "radial-gradient(ellipse at 60% 0%, rgba(233,30,140,0.12) 0%, transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(124,58,237,0.12) 0%, transparent 55%), rgba(255,255,255,0.03)",
+          backdropFilter: "blur(24px)",
+          WebkitBackdropFilter: "blur(24px)",
+          boxShadow: "0 0 0 1px rgba(255,255,255,0.04), 0 40px 80px rgba(0,0,0,0.4)",
+          padding: "60px 56px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "48px",
+        }}
+        className="book-demo-section"
+      >
+        {/* Left — copy */}
+        <div style={{ flex: 1, maxWidth: "560px" }}>
+          <p
+            style={{
+              fontSize: "11px",
+              textTransform: "uppercase",
+              letterSpacing: "0.28em",
+              color: "rgba(255,255,255,0.30)",
+              marginBottom: "18px",
+            }}
+          >
+            Book a Demo
+          </p>
+          <h2
+            style={{
+              fontSize: "40px",
+              fontWeight: 800,
+              color: "#fff",
+              lineHeight: 1.1,
+              letterSpacing: "-0.02em",
+              marginBottom: "18px",
+            }}
+          >
+            See it live —{" "}
+            <span
+              style={{
+                background: "linear-gradient(135deg, #ff0066 0%, #ff6b00 50%, #ffcc00 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              book your free call.
+            </span>
+          </h2>
+          <p
+            style={{
+              fontSize: "15px",
+              lineHeight: 1.75,
+              color: "rgba(255,255,255,0.50)",
+              marginBottom: "28px",
+              maxWidth: "440px",
+            }}
+          >
+            Jump on a quick 20-minute call and we&apos;ll walk you through exactly
+            how the AI receptionist will answer your calls, qualify leads, and
+            book jobs — 24/7, without you lifting a finger.
+          </p>
+          {/* Trust bullets */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            {[
+              "No hard sell — just a live walkthrough",
+              "Set up in under 24 hours after sign-up",
+              "Cancel any time, no contracts",
+            ].map((point) => (
+              <div
+                key={point}
+                style={{ display: "flex", alignItems: "center", gap: "10px" }}
+              >
+                <div
+                  style={{
+                    width: "18px",
+                    height: "18px",
+                    borderRadius: "9999px",
+                    background: "linear-gradient(135deg, #ff0066, #ff6b00)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                    <path d="M1 4l2.5 2.5L9 1" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.55)" }}>
+                  {point}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right — CTA card */}
+        <div
+          style={{
+            flexShrink: 0,
+            width: "320px",
+            borderRadius: "20px",
+            border: "1px solid rgba(255,0,102,0.25)",
+            background: "rgba(255,0,102,0.06)",
+            boxShadow: "0 0 60px rgba(255,0,102,0.12), 0 0 100px rgba(255,107,0,0.08)",
+            padding: "36px 32px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+            gap: "20px",
+          }}
+        >
+          {/* Calendar icon badge */}
+          <div
+            style={{
+              width: "60px",
+              height: "60px",
+              borderRadius: "16px",
+              background: "linear-gradient(135deg, rgba(255,0,102,0.18), rgba(255,107,0,0.14))",
+              border: "1px solid rgba(255,0,102,0.3)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Calendar size={26} style={{ color: "#ff4d6d" }} />
+          </div>
+          <div>
+            <p
+              style={{
+                fontSize: "18px",
+                fontWeight: 700,
+                color: "#fff",
+                marginBottom: "6px",
+              }}
+            >
+              20-Minute Live Demo
+            </p>
+            <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.45)", lineHeight: 1.6 }}>
+              Pick a time that suits you. We&apos;ll handle the rest.
+            </p>
+          </div>
+          <a
+            href={CALENDLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            id="calendly-book-demo"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+              width: "100%",
+              padding: "14px 24px",
+              borderRadius: "14px",
+              background: "linear-gradient(135deg, #ff0066 0%, #ff6b00 100%)",
+              boxShadow: "0 0 40px rgba(255,0,102,0.35), 0 8px 24px rgba(0,0,0,0.3)",
+              fontSize: "15px",
+              fontWeight: 700,
+              color: "#fff",
+              textDecoration: "none",
+              transition: "box-shadow 200ms, transform 200ms",
+              letterSpacing: "-0.01em",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.boxShadow =
+                "0 0 60px rgba(255,0,102,0.5), 0 12px 32px rgba(0,0,0,0.4)";
+              (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.boxShadow =
+                "0 0 40px rgba(255,0,102,0.35), 0 8px 24px rgba(0,0,0,0.3)";
+              (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
+            }}
+          >
+            <Calendar size={16} />
+            Book Your Free Demo
+          </a>
+          <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.28)" }}>
+            Powered by Calendly · Free · No credit card
+          </p>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
           FINAL CTA — horizontal panel
       ══════════════════════════════════════════════════════════ */}
       <section style={{ marginBottom: "0" }}>
         <div
+          className="final-cta-inner"
           style={{
             height: "140px",
             borderRadius: "24px",
@@ -848,29 +1113,54 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Right: CTA button */}
-          <Link
-            href="#pricing"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              padding: "0 28px",
-              height: "52px",
-              borderRadius: "14px",
-              background: "linear-gradient(135deg, #ff0066 0%, #ff6b00 100%)",
-              boxShadow: "0 0 40px rgba(255,0,102,0.3)",
-              fontSize: "14px",
-              fontWeight: 600,
-              color: "#fff",
-              whiteSpace: "nowrap",
-              flexShrink: 0,
-              textDecoration: "none",
-            }}
-          >
-            Start Free Trial
-            <ArrowRight size={15} />
-          </Link>
+          {/* Right: CTA buttons */}
+          <div style={{ display: "flex", gap: "12px", flexShrink: 0, flexWrap: "wrap" }}>
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "0 24px",
+                height: "52px",
+                borderRadius: "14px",
+                border: "1px solid rgba(255,255,255,0.15)",
+                background: "rgba(255,255,255,0.06)",
+                fontSize: "14px",
+                fontWeight: 600,
+                color: "#fff",
+                whiteSpace: "nowrap",
+                textDecoration: "none",
+              }}
+            >
+              <Calendar size={15} />
+              Book a Demo
+            </a>
+            <Link
+              href="#pricing"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "0 28px",
+                height: "52px",
+                borderRadius: "14px",
+                background: "linear-gradient(135deg, #ff0066 0%, #ff6b00 100%)",
+                boxShadow: "0 0 40px rgba(255,0,102,0.3)",
+                fontSize: "14px",
+                fontWeight: 600,
+                color: "#fff",
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                textDecoration: "none",
+              }}
+            >
+              Start Free Trial
+              <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
       </section>
     </main>

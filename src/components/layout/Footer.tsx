@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+const CALENDLY_URL = "https://calendly.com/mjjames006/new-meeting-1";
+
 const footerGroups = [
   {
     title: "Links",
@@ -60,6 +62,7 @@ export default function Footer() {
       >
         {/* 4-column grid */}
         <div
+          className="footer-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "1.4fr 1fr 1fr 1fr",
@@ -137,8 +140,10 @@ export default function Footer() {
               >
                 Have questions? We&apos;re here to help.
               </p>
-              <Link
-                href="#demo"
+              <a
+                href={CALENDLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -154,7 +159,7 @@ export default function Footer() {
                 }}
               >
                 Book a Demo
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -215,8 +220,10 @@ export default function Footer() {
             >
               Ready to stop losing calls? Start your free 24-hour trial today.
             </p>
-            <Link
-              href="#pricing"
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -231,9 +238,9 @@ export default function Footer() {
                 boxShadow: "0 0 30px rgba(255,0,102,0.2)",
               }}
             >
-              Start Free Trial
+              Book a Demo
               <ArrowRight size={13} />
-            </Link>
+            </a>
           </div>
         </div>
 
